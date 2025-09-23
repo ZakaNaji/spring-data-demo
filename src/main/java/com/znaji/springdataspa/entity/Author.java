@@ -11,7 +11,8 @@ import lombok.Setter;
 @Setter @Getter @AllArgsConstructor @NoArgsConstructor
 public class Author {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator = "authors_sequence")
+    @SequenceGenerator(name = "authors_sequence", sequenceName = "auth_seq", initialValue = 1000, allocationSize = 10)
     private Long id;
 
     private String firstName;
