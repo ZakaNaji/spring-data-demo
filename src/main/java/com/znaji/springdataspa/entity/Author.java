@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "authors")
@@ -33,4 +34,12 @@ public class Author {
 
     @Column(insertable = false)
     private LocalDateTime lastModified;
+
+    @ManyToMany()
+    @JoinTable(
+            name = "authors_books",
+            joinColumns = @JoinColumn(name = "author_pk"),
+            inverseJoinColumns = @JoinColumn(name = "book_pk")
+    )
+    private List<Book> books;
 }
