@@ -6,6 +6,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "sections")
 @Setter @Getter @NoArgsConstructor @AllArgsConstructor
@@ -23,4 +26,7 @@ public class Section {
     @ManyToOne()
     @JoinColumn(name = "book_fk")
     private Book book;
+
+    @OneToMany(mappedBy = "section")
+    private List<Lecture> lectures = new ArrayList<>();
 }
