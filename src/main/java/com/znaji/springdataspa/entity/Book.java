@@ -1,16 +1,15 @@
 package com.znaji.springdataspa.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "books")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
+@Builder
 public class Book {
     @Id
     @GeneratedValue
@@ -21,8 +20,8 @@ public class Book {
     private String description;
 
     @ManyToMany(mappedBy = "books")
-    private List<Author> authors;
+    private List<Author> authors = new ArrayList<>();
 
     @OneToMany(mappedBy = "book")
-    private List<Section> sections;
+    private List<Section> sections = new ArrayList<>();
 }

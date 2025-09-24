@@ -1,17 +1,16 @@
 package com.znaji.springdataspa.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "authors")
 @Setter @Getter @AllArgsConstructor @NoArgsConstructor
+@Builder
 public class Author {
     @Id
     @GeneratedValue(strategy = GenerationType.TABLE,generator = "auth_table")
@@ -35,11 +34,11 @@ public class Author {
     @Column(insertable = false)
     private LocalDateTime lastModified;
 
-    @ManyToMany()
+    @ManyToMany
     @JoinTable(
             name = "authors_books",
             joinColumns = @JoinColumn(name = "author_pk"),
             inverseJoinColumns = @JoinColumn(name = "book_pk")
     )
-    private List<Book> books;
+    private List<Book> books = new ArrayList<>();
 }
