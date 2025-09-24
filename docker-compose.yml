@@ -1,0 +1,9 @@
+services:
+  postgres:
+    container_name: postgres
+    image: postgres:latest
+    environment:
+      - POSTGRES_PASSWORD=toor
+      - POSTGRES_DB=mydb
+    ports:
+      - 5432:5432
