@@ -6,21 +6,31 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "authors")
 @Setter @Getter @AllArgsConstructor @NoArgsConstructor
 public class Author {
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE,generator = "authors_sequence")
-    @SequenceGenerator(name = "authors_sequence", sequenceName = "auth_seq", initialValue = 1000, allocationSize = 10)
+    @GeneratedValue(strategy = GenerationType.TABLE,generator = "auth_table")
+    @TableGenerator(name = "auth_table", table = "HB_seq_table", initialValue = 1000, allocationSize = 10, pkColumnName = "sequence_name", pkColumnValue = "auth_sequence", valueColumnName = "sequence_value")
     private Long id;
 
+    @Column(name = "first_name")
     private String firstName;
 
+    @Column(name = "last_name")
     private String lastName;
 
-    @Column(nullable = false)
+    @Column(name = "email", unique = true, nullable = false)
     private String email;
 
     private int age;
+
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(insertable = false)
+    private LocalDateTime lastModified;
 }
