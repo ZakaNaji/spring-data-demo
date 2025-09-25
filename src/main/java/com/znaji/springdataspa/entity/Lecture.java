@@ -20,4 +20,8 @@ public class Lecture {
     @ManyToOne
     @JoinColumn(name = "section_fk")
     private Section section;
+
+    @OneToOne
+    @JoinColumn(name = "resource_fk")
+    private Resource resource;
 }
