@@ -2,18 +2,16 @@ package com.znaji.springdataspa.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "books")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor
-@Builder
-public class Book {
-    @Id
-    @GeneratedValue
-    private Long id;
+@Setter @Getter @NoArgsConstructor @AllArgsConstructor
+@SuperBuilder
+public class Book extends BaseEntity{
 
     private String title;
 
