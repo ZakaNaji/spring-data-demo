@@ -2,10 +2,9 @@ package com.znaji.springdataspa;
 
 import com.znaji.springdataspa.entity.Author;
 import com.znaji.springdataspa.entity.Book;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityManagerFactory;
-import jakarta.persistence.EntityTransaction;
-import jakarta.persistence.PersistenceContext;
+import com.znaji.springdataspa.entity.File;
+import com.znaji.springdataspa.entity.Video;
+import jakarta.persistence.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -26,7 +25,7 @@ public class SpringDataJpaDemoApplication {
 	@Bean
 	public CommandLineRunner runner(DataInitializer dataInitializer) {
 		return args -> {
-			dataInitializer.test();
+			dataInitializer.testResource();
 		};
 	}
 }
@@ -52,5 +51,24 @@ class DataInitializer {
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
+	}
+
+	@Transactional
+	public void testResource() {
+		Video video = new Video();
+		video.setName("The 300");
+		video.setSize(200);
+		video.setLength(150);
+
+		File file = new File();
+		file.setName("Doc");
+		file.setType("txt");
+		file.setSize(100);
+
+		em.persist(video);
+		em.persist(file);
+
+		TypedQuery<Video> selectVFromVideoV1 = em.createQuery("SELECT v from Video v", Video.class);
+		selectVFromVideoV1.getResultList().forEach(System.out::println);
 	}
 }
