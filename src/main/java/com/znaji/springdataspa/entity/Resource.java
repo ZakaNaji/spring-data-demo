@@ -9,7 +9,7 @@ import lombok.Setter;
 @Entity
 @Table(name = "resources")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
-@Inheritance(strategy = InheritanceType.JOINED)
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public class Resource {
 
     @Id
