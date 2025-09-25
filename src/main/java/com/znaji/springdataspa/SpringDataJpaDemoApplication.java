@@ -1,9 +1,6 @@
 package com.znaji.springdataspa;
 
-import com.znaji.springdataspa.entity.Author;
-import com.znaji.springdataspa.entity.Book;
-import com.znaji.springdataspa.entity.File;
-import com.znaji.springdataspa.entity.Video;
+import com.znaji.springdataspa.entity.*;
 import jakarta.persistence.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -68,7 +65,12 @@ class DataInitializer {
 		em.persist(video);
 		em.persist(file);
 
-		TypedQuery<Video> selectVFromVideoV1 = em.createQuery("SELECT v from Video v", Video.class);
-		selectVFromVideoV1.getResultList().forEach(System.out::println);
+		System.out.println("All resources: ");
+		TypedQuery<Resource> query = em.createQuery("SELECT r from Resource r", Resource.class);
+		query.getResultList().forEach(System.out::println);
+
+		System.out.println("All video: ");
+		TypedQuery<Video> videoQuery = em.createQuery("select v from Video v", Video.class);
+		videoQuery.getResultList().forEach(System.out::println);
 	}
 }
