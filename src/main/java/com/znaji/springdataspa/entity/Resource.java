@@ -9,8 +9,7 @@ import lombok.Setter;
 @Entity
 @Table(name = "resources")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(name = "dc")
+@Inheritance(strategy = InheritanceType.JOINED)
 public class Resource {
 
     @Id

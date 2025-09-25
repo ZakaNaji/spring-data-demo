@@ -9,7 +9,6 @@ import lombok.Setter;
 
 @Getter @Setter
 @Entity
-@DiscriminatorValue("V")
 public class Video extends Resource{
 
     private int length;

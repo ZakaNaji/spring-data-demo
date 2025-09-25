@@ -9,7 +9,6 @@ import lombok.Setter;
 
 @Entity
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
-@DiscriminatorValue("F")
 public class File extends Resource{
 
     private String type;
