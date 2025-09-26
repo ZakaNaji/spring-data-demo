@@ -1,8 +1,6 @@
 package com.znaji.springdataspa.entity.embeded;
 
-import jakarta.persistence.EmbeddedId;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -18,4 +16,10 @@ public class Order {
     @EmbeddedId
     private OrderId id;
     private String orderDetails;
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "city", column = @Column(name = "my_order_city")),
+            @AttributeOverride(name = "street", column = @Column(name = "my_order_street"))
+    })
+    private Address address;
 }
