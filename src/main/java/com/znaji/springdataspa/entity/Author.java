@@ -11,6 +11,7 @@ import java.util.List;
 @Table(name = "authors")
 @Setter @Getter @AllArgsConstructor @NoArgsConstructor
 @Builder
+@ToString(exclude = {"books", "lastModified"})
 public class Author {
     @Id
     @GeneratedValue(strategy = GenerationType.TABLE,generator = "auth_table")
